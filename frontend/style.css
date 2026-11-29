@@ -1423,6 +1423,133 @@ body {
 }
 
 /* ========================================================
+   CERTIFICATIONS & ACHIEVEMENTS SECTION
+   ======================================================== */
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.cert-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.cert-card:hover {
+  border-color: var(--border-glow);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(239, 68, 68, 0.18);
+  transform: translateY(-5px);
+}
+
+.cert-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.cert-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.cert-card:hover .cert-icon-box {
+  transform: scale(1.08) rotate(2deg);
+}
+
+.cert-badge-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 14px;
+  border-radius: var(--border-radius-full);
+  display: inline-flex;
+  align-items: center;
+}
+
+.cert-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+  line-height: 1.35;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.cert-issuer {
+  font-size: 0.92rem;
+  color: var(--accent-orange);
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cert-desc {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.cert-footer {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cert-status {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cert-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 10px var(--accent-emerald);
+}
+
+.cert-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+/* ========================================================
    CONTACT SECTION
    ======================================================== */
 .contact-grid {
@@ -1702,5 +1829,32 @@ body {
 
   .about-stats-row {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .floating-dock-3d {
+    bottom: 12px;
+    padding: 6px 10px;
+    gap: 6px;
+    max-width: 95vw;
+  }
+
+  .dock-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dock-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hero-title-main {
+    font-size: 2.2rem;
+  }
+
+  .certifications-grid {
+    grid-template-columns: 1fr;
   }
 }

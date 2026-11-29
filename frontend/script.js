@@ -234,6 +234,7 @@ function initNavigationAndScrollSpy() {
     projects: 'PROJECTS MATRIX',
     experience: 'CAREER TIMELINE',
     education: 'ACADEMICS',
+    certifications: 'CREDENTIALS & HONORS',
     contact: 'COMM CHANNEL'
   };
 
@@ -325,11 +326,11 @@ function initNavigationAndScrollSpy() {
     });
   });
 
-  // Keyboard Navigation: Keys 1 to 7 jump with 3D transition
+  // Keyboard Navigation: Keys 1 to 8 jump with 3D transition
   window.addEventListener('keydown', (e) => {
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-    const pages = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'contact'];
-    if (e.key >= '1' && e.key <= '7') {
+    const pages = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'certifications', 'contact'];
+    if (e.key >= '1' && e.key <= '8') {
       const idx = parseInt(e.key, 10) - 1;
       if (pages[idx]) trigger3DTransition(pages[idx]);
     }

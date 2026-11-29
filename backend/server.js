@@ -7,8 +7,8 @@ app.use(express.json());
 
 const profile = {
   name: "Gandikota Ravi Chandra",
-  headline: "Full Stack Engineer | Cloud Computing Enthusiast | Problem Solver",
-  about: "Enthusiastic and driven Computer Science student at RMK College of Engineering and Technology (Class of 2027) with hands-on experience as a Full Stack Engineer at Thiranex. Creator of TransplantIQ, institutional management systems (Hostel Management & Student Management), and modern full-stack web applications. Skilled in developing responsive frontends, designing robust RESTful APIs, and implementing scalable cloud and database solutions.",
+  headline: "Full Stack Engineer | Cloud Computing | Seeking System Engineer @ Qualcomm",
+  about: "Final-year B.E. Computer Science and Engineering student specializing in Cloud Computing, with skills in Python, Java, C/C++ and SQL. Strong foundation in data structures, algorithms and object-oriented programming, with hands-on experience in software development, machine learning and REST APIs. Seeking an entry-level System Engineer role at Qualcomm.",
   education: [
     {
       degree: "Bachelor of Engineering (B.E.)",
@@ -42,52 +42,73 @@ const profile = {
     {
       role: "Full Stack Development Intern",
       company: "Thiranex",
-      period: "Jun 4 – Jul 3",
+      period: "Jun 2025 – Jul 2025",
       highlights: [
+        "Developed front-end and back-end features using JavaScript frameworks and APIs; collaborated on building and testing software components.",
         "Built and deployed a full-stack Task Management Application using React.js, Node.js, Express.js, and MongoDB.",
-        "Centralized dashboard enabling users to create, assign, and track tasks with secure authentication and real-time status updates.",
-        "Engineered RESTful APIs with Node.js and Express to power core business features."
+        "Centralized dashboard enabling users to create, assign, and track tasks with secure authentication and real-time status updates."
       ]
     },
     {
       role: "Web Development Intern",
       company: "StaxTech",
-      period: "Jul 10 – Aug 10",
+      period: "Jul 2024 – Aug 2024",
       highlights: [
+        "Built responsive interfaces using HTML, CSS and JavaScript and worked with the team to understand project requirements.",
         "Developed a responsive e-commerce website using HTML, CSS, and JavaScript, including product listings and persistent cart storage via localStorage.",
         "Built an interactive quiz game with real-time countdown timer, dynamic questions, and scoring logic."
       ]
     }
   ],
-  certifications: [
-    "Microsoft Certified: SQL AI Developer Associate",
-    "Oracle Certification",
-    "Thiranex Full Stack Internship Certificate",
-    "StaxTech Web Development Certificate"
+  certificationsAndAchievements: [
+    {
+      title: "Microsoft Certified: SQL AI Developer Associate",
+      issuer: "Microsoft",
+      type: "Certification"
+    },
+    {
+      title: "Oracle Cloud Infrastructure Certified AI Foundations Associate",
+      issuer: "Oracle",
+      type: "Certification"
+    },
+    {
+      title: "AWS Cloud Practitioner Essentials",
+      issuer: "Amazon Web Services (AWS)",
+      type: "Training"
+    },
+    {
+      title: "IBM Db2Hack 2026 – Agentic AI Organ Transplant Coordination Prototype",
+      issuer: "IBM",
+      type: "Hackathon Achievement"
+    }
   ],
   skills: {
-    frontend: ["HTML5", "CSS3 / Modern CSS", "JavaScript (ES6+)", "Responsive Web Design", "UI / UX Design", "DOM Manipulation", "CSS Grid & Flexbox"],
-    backend: ["Node.js", "Express.js", "RESTful APIs", "API Design", "CRUD Operations", "Middleware Architecture", "CORS Integration"],
-    cloudAndTools: ["Git & GitHub", "Cloud Computing Basics", "Database Management", "VS Code", "Postman", "CI/CD Concepts", "NPM Package Management"]
+    programmingLanguages: ["Python", "Java", "C", "C++", "JavaScript", "SQL"],
+    computerScience: ["Data Structures and Algorithms", "OOP", "SDLC", "Problem Solving"],
+    toolsAndTechnologies: ["Git", "GitHub", "FastAPI", "Pandas", "NumPy", "Scikit-learn", "REST APIs"],
+    databasesAndCloud: ["SQL", "MongoDB", "Cloud Computing Fundamentals"]
   },
   contact: {
-    email: "gandcs048@rmkcet.ac.in",
+    phone: "+91 8522093987",
+    email: "gandikotiravi649@gmail.com",
+    collegeEmail: "gandcs048@rmkcet.ac.in",
     github: "https://github.com/GandikotiRavi",
     linkedin: "https://www.linkedin.com/in/gandikotaravi/",
-    location: "Chennai, India"
+    location: "Nellore, Andhra Pradesh / Chennai, India",
+    resumeUrl: "https://drive.google.com/file/d/1GDDbwmtEYz0ow_tuL0toMteHEJgGu0vM/view?usp=sharing"
   }
 };
 
 const projects = [
   {
     id: 1,
-    title: "TransplantIQ - Agentic AI Organ Transplant Coordination",
+    title: "TransplantIQ – AI Living Liver Donor Risk Assessment",
     category: "healthcare",
-    badge: "Flagship / Healthcare AI",
+    badge: "Final-Year Project • IBM Db2Hack 2026",
     icon: "🫀",
-    bannerStyle: "background: linear-gradient(135deg, rgba(236, 72, 153, 0.35), rgba(99, 102, 241, 0.4));",
-    description: "An Agentic AI-powered organ transplant coordination and clinical decision support system (Db2Hack 2026). Features automated donor-recipient compatibility assessment, critical organ status & transit tracking, and clinical workflow synchronization.",
-    technologies: ["Python", "Node.js", "Express.js", "Agentic AI", "RESTful APIs", "Modern UI/UX"],
+    bannerStyle: "background: linear-gradient(135deg, rgba(239, 68, 68, 0.35), rgba(249, 115, 22, 0.4));",
+    description: "Developed a Python-based risk classification system using Random Forest and XGBoost, with SHAP-based model explainability. Trained and validated models on 50,000 synthetic records with 51 clinical features using Pandas, NumPy and Scikit-learn; integrated FastAPI and React.",
+    technologies: ["Python", "FastAPI", "React.js", "Random Forest", "XGBoost", "SHAP", "Scikit-learn", "Pandas", "NumPy", "REST APIs"],
     githubUrl: "https://github.com/GandikotiRavi/TransplantIQ",
     liveUrl: "#",
     featured: true
@@ -152,6 +173,10 @@ app.get('/api/profile', (req, res) => {
 
 app.get('/api/projects', (req, res) => {
   res.json(projects);
+});
+
+app.get('/api/certifications', (req, res) => {
+  res.json(profile.certificationsAndAchievements);
 });
 
 const PORT = process.env.PORT || 5000;

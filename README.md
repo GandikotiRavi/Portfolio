@@ -33,14 +33,19 @@ A modern, responsive, and visually attractive full-stack developer portfolio des
 ## 👨‍💻 About Developer
 
 **Gandikota Ravi Chandra**
-- **Headline**: Full Stack Engineer | Cloud Computing Enthusiast | Problem Solver
+- **Headline**: Final-Year B.E. CSE (Cloud Computing) | Seeking Entry-Level System Engineer @ Qualcomm
 - **Education**: 
   - **B.E. (CSE - Cloud Computing)**: R.M.K. College of Engineering and Technology (RMKCET) (2023 - 2027) | *CGPA: 7.41 / 10.0*
   - **Intermediate (Class XII - MPC)**: Narayana Junior College (2021 - 2023) | *Marks: 91% (Distinction)*
-  - **10th Standard (SSC)**: Narayana High School (2020 - 2021) | *Marks: 98% (Distinction)*
+  - **10th Standard (SSC)**: Narayana High School (2020 - 2021) | *Marks: 98% (Exemplary)*
+- **Certifications & Achievements**:
+  - **Microsoft Certified**: SQL AI Developer Associate
+  - **Oracle Cloud Infrastructure (OCI)**: Certified AI Foundations Associate
+  - **Amazon Web Services (AWS)**: Cloud Practitioner Essentials (Training)
+  - **IBM Db2Hack 2026**: Developed Agentic AI Organ Transplant Coordination Prototype (TransplantIQ)
 - **Experience**: 
-  - Full Stack Development Intern at Thiranex (Jun 4 – Jul 3)
-  - Web Development Intern at StaxTech (Jul 10 – Aug 10)
+  - Full Stack Development Intern at Thiranex (Jun 2025 – Jul 2025)
+  - Web Development Intern at StaxTech (Jul 2024 – Aug 2024)
 - **Contact**:
   - Phone: +91 8522093987
   - Email: [gandikotiravi649@gmail.com](mailto:gandikotiravi649@gmail.com) / [gandcs048@rmkcet.ac.in](mailto:gandcs048@rmkcet.ac.in)
