@@ -1,6 +1,6 @@
 /**
  * GANDIKOTA RAVI CHANDRA - 3D INTERACTIVE DEVELOPER PORTFOLIO
- * Real-time 3D Visualizer & Continuous Scroll Observer
+ * Real-time High-Efficiency 3D Visualizer & Cinematic Transition Engine
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ========================================================
-   1. INTERACTIVE 3D PARTICLE CONSTELLATION & CYBER MESH
+   1. HIGH-PERFORMANCE 3D PARTICLE GALAXY & CYBER MESH
    ======================================================== */
 function init3DCanvas() {
   const canvas = document.getElementById('cyber-3d-canvas');
@@ -30,10 +30,12 @@ function init3DCanvas() {
     height = canvas.height = window.innerHeight;
   });
 
-  // 3D Nodes setup
-  const NUM_NODES = Math.min(100, Math.floor((width * height) / 13000));
+  // 3D Nodes setup - optimized count for 60fps performance
+  const NUM_NODES = Math.min(95, Math.floor((width * height) / 14000));
   const nodes = [];
-  const FOV = 420;
+  const FOV = 440;
+  const MAX_DIST = 115;
+  const MAX_DIST_SQ = MAX_DIST * MAX_DIST;
 
   let mouseX = 0;
   let mouseY = 0;
@@ -45,8 +47,8 @@ function init3DCanvas() {
   window.addEventListener('mousemove', (e) => {
     mouseX = (e.clientX - width / 2) / (width / 2);
     mouseY = (e.clientY - height / 2) / (height / 2);
-    targetRotY = mouseX * 0.45;
-    targetRotX = -mouseY * 0.35;
+    targetRotY = mouseX * 0.4;
+    targetRotX = -mouseY * 0.3;
   });
 
   for (let i = 0; i < NUM_NODES; i++) {
@@ -55,28 +57,39 @@ function init3DCanvas() {
       y: (Math.random() - 0.5) * 850,
       z: (Math.random() - 0.5) * 800,
       baseRadius: Math.random() * 2 + 1,
-      colorType: Math.random() > 0.4 ? 'crimson' : Math.random() > 0.5 ? 'orange' : 'violet',
-      vx: (Math.random() - 0.5) * 0.6,
-      vy: (Math.random() - 0.5) * 0.6,
-      vz: (Math.random() - 0.5) * 0.6
+      colorType: Math.random() > 0.45 ? 'crimson' : Math.random() > 0.5 ? 'orange' : 'violet',
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      vz: (Math.random() - 0.5) * 0.5
     });
   }
 
-  // Floating embers
+  // Floating embers rising behind portrait
   const embers = [];
-  const NUM_EMBERS = 25;
+  const NUM_EMBERS = 24;
   for (let i = 0; i < NUM_EMBERS; i++) {
     embers.push({
-      x: width * 0.5 + (Math.random() - 0.5) * 400,
+      x: width * 0.5 + (Math.random() - 0.5) * 450,
       y: height * 0.5 + Math.random() * 300,
-      size: Math.random() * 2.5 + 0.8,
-      speedY: Math.random() * 0.9 + 0.3,
-      speedX: (Math.random() - 0.5) * 0.5,
-      alpha: Math.random() * 0.8 + 0.2
+      size: Math.random() * 2.2 + 0.8,
+      speedY: Math.random() * 0.8 + 0.35,
+      speedX: (Math.random() - 0.5) * 0.4,
+      alpha: Math.random() * 0.8 + 0.2,
+      seed: Math.random() * 100
     });
   }
 
-  function render() {
+  let lastTime = 0;
+
+  function render(time) {
+    // 60fps limit logic
+    const dt = time - lastTime;
+    if (dt < 14) {
+      requestAnimationFrame(render);
+      return;
+    }
+    lastTime = time;
+
     ctx.clearRect(0, 0, width, height);
 
     // Smooth lerp rotation based on mouse
@@ -89,6 +102,8 @@ function init3DCanvas() {
     const sinY = Math.sin(currentRotY);
 
     const projectedNodes = [];
+    const halfW = width / 2;
+    const halfH = height / 2;
 
     // Project 3D nodes
     for (let i = 0; i < nodes.length; i++) {
@@ -106,45 +121,45 @@ function init3DCanvas() {
       if (node.z > 400) node.z = -400;
       if (node.z < -400) node.z = 400;
 
-      // 3D Rotation Y
+      // 3D Rotation around Y & X
       const x1 = node.x * cosY + node.z * sinY;
       const z1 = -node.x * sinY + node.z * cosY;
-
-      // 3D Rotation X
       const y2 = node.y * cosX - z1 * sinX;
       const z2 = node.y * sinX + z1 * cosX;
 
       const scale = FOV / (FOV + z2 + 500);
 
       if (scale > 0) {
-        const projX = width / 2 + x1 * scale;
-        const projY = height / 2 + y2 * scale;
+        const projX = halfW + x1 * scale;
+        const projY = halfH + y2 * scale;
         const radius = node.baseRadius * scale;
-        const alpha = Math.max(0.1, Math.min(0.85, (z2 + 400) / 800));
+        const alpha = Math.max(0.12, Math.min(0.85, (z2 + 400) / 800));
 
         projectedNodes.push({
           x: projX,
           y: projY,
           radius,
           alpha,
-          colorType: node.colorType,
-          depth: z2
+          colorType: node.colorType
         });
       }
     }
 
-    // Draw connection lines
+    // Draw connection lines with squared distance optimization
     ctx.lineWidth = 0.8;
-    for (let i = 0; i < projectedNodes.length; i++) {
-      for (let j = i + 1; j < projectedNodes.length; j++) {
-        const p1 = projectedNodes[i];
+    const numProj = projectedNodes.length;
+
+    for (let i = 0; i < numProj; i++) {
+      const p1 = projectedNodes[i];
+      for (let j = i + 1; j < numProj; j++) {
         const p2 = projectedNodes[j];
         const dx = p1.x - p2.x;
         const dy = p1.y - p2.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
+        const distSq = dx * dx + dy * dy;
 
-        if (dist < 115) {
-          const lineAlpha = (1 - dist / 115) * 0.18 * ((p1.alpha + p2.alpha) / 2);
+        if (distSq < MAX_DIST_SQ) {
+          const dist = Math.sqrt(distSq);
+          const lineAlpha = (1 - dist / MAX_DIST) * 0.18 * ((p1.alpha + p2.alpha) / 2);
           ctx.strokeStyle = `rgba(239, 68, 68, ${lineAlpha})`;
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
@@ -154,8 +169,10 @@ function init3DCanvas() {
       }
     }
 
-    // Draw 3D nodes
-    for (let i = 0; i < projectedNodes.length; i++) {
+    // Additive glow rendering for nodes
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (let i = 0; i < numProj; i++) {
       const p = projectedNodes[i];
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -165,22 +182,21 @@ function init3DCanvas() {
       if (p.colorType === 'violet') color = '139, 92, 246';
 
       ctx.fillStyle = `rgba(${color}, ${p.alpha})`;
-      ctx.shadowColor = `rgba(${color}, 0.8)`;
+      ctx.shadowColor = `rgba(${color}, 0.9)`;
       ctx.shadowBlur = 8 * p.radius;
       ctx.fill();
-      ctx.shadowBlur = 0;
     }
 
-    // Draw floating embers
+    // Draw 3D embers rising with sinusoidal drift
     for (let i = 0; i < embers.length; i++) {
       const ember = embers[i];
       ember.y -= ember.speedY;
-      ember.x += ember.speedX;
-      ember.alpha -= 0.002;
+      ember.x += Math.sin((time * 0.001) + ember.seed) * 0.4;
+      ember.alpha -= 0.0015;
 
-      if (ember.y < height * 0.2 || ember.alpha <= 0) {
+      if (ember.y < height * 0.25 || ember.alpha <= 0) {
         ember.y = height * 0.75 + Math.random() * 150;
-        ember.x = width * 0.5 + (Math.random() - 0.5) * 450;
+        ember.x = halfW + (Math.random() - 0.5) * 450;
         ember.alpha = Math.random() * 0.7 + 0.3;
       }
 
@@ -190,39 +206,70 @@ function init3DCanvas() {
       ctx.shadowColor = 'rgba(239, 68, 68, 0.9)';
       ctx.shadowBlur = 10;
       ctx.fill();
-      ctx.shadowBlur = 0;
     }
+
+    ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = 'source-over';
 
     requestAnimationFrame(render);
   }
 
-  render();
+  requestAnimationFrame(render);
 }
 
 /* ========================================================
-   2. CONTINUOUS NAVIGATION & SCROLL OBSERVER
+   2. CINEMATIC 3D SHUTTER TRANSITION & SCROLL SPY
    ======================================================== */
 function initNavigationAndScrollSpy() {
   const sections = document.querySelectorAll('section[id]');
   const dockBtns = document.querySelectorAll('.dock-btn');
   const navLinks = document.querySelectorAll('.nav-link');
-  const wipeOverlay = document.getElementById('cyber-wipe');
+  const transitionOverlay = document.getElementById('transition-overlay');
+  const hudTargetName = document.getElementById('hud-target-name');
 
-  // Trigger beam wipe and smooth scroll to section
-  function scrollToSection(sectionId) {
+  const pageNameMap = {
+    home: 'COMMAND DECK',
+    about: 'ABOUT ME',
+    skills: 'TECH ARSENAL',
+    projects: 'PROJECTS MATRIX',
+    experience: 'CAREER TIMELINE',
+    education: 'ACADEMICS',
+    contact: 'COMM CHANNEL'
+  };
+
+  let isTransitioning = false;
+
+  // Trigger cinematic 3D shutter transition
+  function trigger3DTransition(sectionId) {
     const target = document.getElementById(sectionId);
-    if (!target) return;
+    if (!target || isTransitioning) return;
 
-    if (wipeOverlay) {
-      wipeOverlay.classList.add('active');
-      setTimeout(() => {
-        wipeOverlay.classList.remove('active');
-      }, 550);
+    isTransitioning = true;
+
+    // Set HUD Target text
+    if (hudTargetName) {
+      hudTargetName.textContent = pageNameMap[sectionId] || sectionId.toUpperCase();
     }
 
-    target.scrollIntoView({ behavior: 'smooth' });
-    history.pushState(null, null, `#${sectionId}`);
-    updateActive(sectionId);
+    // Close 3D Shutters
+    if (transitionOverlay) {
+      transitionOverlay.classList.add('active');
+    }
+
+    // At peak shutter close (240ms), scroll seamlessly to target section
+    setTimeout(() => {
+      target.scrollIntoView({ behavior: 'smooth' });
+      history.pushState(null, null, `#${sectionId}`);
+      updateActive(sectionId);
+    }, 240);
+
+    // Open 3D Shutters
+    setTimeout(() => {
+      if (transitionOverlay) {
+        transitionOverlay.classList.remove('active');
+      }
+      isTransitioning = false;
+    }, 550);
   }
 
   function updateActive(activeId) {
@@ -250,7 +297,7 @@ function initNavigationAndScrollSpy() {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const page = btn.getAttribute('data-page');
-      if (page) scrollToSection(page);
+      if (page) trigger3DTransition(page);
     });
   });
 
@@ -260,28 +307,38 @@ function initNavigationAndScrollSpy() {
       const page = link.getAttribute('data-page') || link.getAttribute('href')?.replace('#', '');
       if (page) {
         e.preventDefault();
-        scrollToSection(page);
+        trigger3DTransition(page);
         const navMenu = document.getElementById('nav-menu');
         if (navMenu) navMenu.classList.remove('open');
       }
     });
   });
 
-  // Stamp badge, logo, and other internal anchors
+  // Internal anchor buttons (Explore Projects, Connect With Me, Logo)
   document.querySelectorAll('a[href^="#"], [data-page]').forEach((el) => {
     el.addEventListener('click', (e) => {
       const page = el.getAttribute('data-page') || el.getAttribute('href')?.replace('#', '');
       if (page && document.getElementById(page)) {
         e.preventDefault();
-        scrollToSection(page);
+        trigger3DTransition(page);
       }
     });
+  });
+
+  // Keyboard Navigation: Keys 1 to 7 jump with 3D transition
+  window.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    const pages = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'contact'];
+    if (e.key >= '1' && e.key <= '7') {
+      const idx = parseInt(e.key, 10) - 1;
+      if (pages[idx]) trigger3DTransition(pages[idx]);
+    }
   });
 
   // IntersectionObserver to sync nav & dock seamlessly as user scrolls down
   const observerOptions = {
     root: null,
-    rootMargin: '-20% 0px -60% 0px',
+    rootMargin: '-20% 0px -50% 0px',
     threshold: 0
   };
 
@@ -300,7 +357,7 @@ function initNavigationAndScrollSpy() {
   const hash = window.location.hash.replace('#', '');
   if (hash && document.getElementById(hash)) {
     setTimeout(() => {
-      scrollToSection(hash);
+      trigger3DTransition(hash);
     }, 200);
   }
 }
