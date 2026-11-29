@@ -1,11 +1,11 @@
 /**
  * GANDIKOTA RAVI CHANDRA - 3D INTERACTIVE DEVELOPER PORTFOLIO
- * 3D Page Transition Engine & Cybernetic Visualizer
+ * Real-time 3D Visualizer & Continuous Scroll Observer
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   init3DCanvas();
-  init3DPageTransitions();
+  initNavigationAndScrollSpy();
   init3DCardTilt();
   initHeroParallax();
   initProjectFiltering();
@@ -31,7 +31,7 @@ function init3DCanvas() {
   });
 
   // 3D Nodes setup
-  const NUM_NODES = Math.min(110, Math.floor((width * height) / 12000));
+  const NUM_NODES = Math.min(100, Math.floor((width * height) / 13000));
   const nodes = [];
   const FOV = 420;
 
@@ -200,93 +200,32 @@ function init3DCanvas() {
 }
 
 /* ========================================================
-   2. 3D PAGE TRANSITION ENGINE
+   2. CONTINUOUS NAVIGATION & SCROLL OBSERVER
    ======================================================== */
-function init3DPageTransitions() {
-  const pages = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'contact'];
-  let currentPageId = 'home';
-  let isTransitioning = false;
-
-  const wipeOverlay = document.getElementById('cyber-wipe');
+function initNavigationAndScrollSpy() {
+  const sections = document.querySelectorAll('section[id]');
   const dockBtns = document.querySelectorAll('.dock-btn');
   const navLinks = document.querySelectorAll('.nav-link');
+  const wipeOverlay = document.getElementById('cyber-wipe');
 
-  // Check URL Hash on load
-  const hash = window.location.hash.replace('#', '');
-  if (hash && pages.includes(hash)) {
-    switchPage(hash, false);
-  }
+  // Trigger beam wipe and smooth scroll to section
+  function scrollToSection(sectionId) {
+    const target = document.getElementById(sectionId);
+    if (!target) return;
 
-  function switchPage(targetPageId, animated = true) {
-    if (!pages.includes(targetPageId)) return;
-    if (targetPageId === currentPageId && !animated) return;
-    if (isTransitioning) return;
-
-    const currentIndex = pages.indexOf(currentPageId);
-    const targetIndex = pages.indexOf(targetPageId);
-    if (targetIndex === -1) return;
-
-    const direction = targetIndex >= currentIndex ? 'next' : 'prev';
-    const currentPageEl = document.getElementById(currentPageId);
-    const targetPageEl = document.getElementById(targetPageId);
-
-    if (!targetPageEl || !currentPageEl) return;
-
-    if (!animated) {
-      document.querySelectorAll('.section-page-3d').forEach((sec) => {
-        sec.classList.remove('page-active', 'page-exit-left', 'page-enter-right', 'page-exit-right', 'page-enter-left');
-      });
-      targetPageEl.classList.add('page-active');
-      currentPageId = targetPageId;
-      updateActiveStates(targetPageId);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      return;
-    }
-
-    isTransitioning = true;
-
-    // Trigger Cyber Beam Wipe
     if (wipeOverlay) {
       wipeOverlay.classList.add('active');
-    }
-
-    // Set 3D Exit & Enter classes
-    if (direction === 'next') {
-      currentPageEl.classList.add('page-exit-left');
-      targetPageEl.classList.add('page-enter-right');
-    } else {
-      currentPageEl.classList.add('page-exit-right');
-      targetPageEl.classList.add('page-enter-left');
-    }
-
-    // Scroll smoothly to top
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    // Switch active states after half transition
-    setTimeout(() => {
-      currentPageEl.classList.remove('page-active');
-      targetPageEl.classList.remove('page-enter-right', 'page-enter-left');
-      targetPageEl.classList.add('page-active');
-
-      currentPageId = targetPageId;
-      updateActiveStates(targetPageId);
-
-      // Update URL hash without jumping
-      history.pushState(null, null, `#${targetPageId}`);
-    }, 280);
-
-    // Complete transition and cleanup
-    setTimeout(() => {
-      currentPageEl.classList.remove('page-exit-left', 'page-exit-right');
-      if (wipeOverlay) {
+      setTimeout(() => {
         wipeOverlay.classList.remove('active');
-      }
-      isTransitioning = false;
-    }, 750);
+      }, 550);
+    }
+
+    target.scrollIntoView({ behavior: 'smooth' });
+    history.pushState(null, null, `#${sectionId}`);
+    updateActive(sectionId);
   }
 
-  function updateActiveStates(activeId) {
-    // Floating Dock Buttons
+  function updateActive(activeId) {
     dockBtns.forEach((btn) => {
       const page = btn.getAttribute('data-page');
       if (page === activeId) {
@@ -296,7 +235,6 @@ function init3DPageTransitions() {
       }
     });
 
-    // Top Navigation Links
     navLinks.forEach((link) => {
       const page = link.getAttribute('data-page') || link.getAttribute('href')?.replace('#', '');
       if (page === activeId) {
@@ -307,63 +245,64 @@ function init3DPageTransitions() {
     });
   }
 
-  // Bind clicks on floating dock buttons
+  // Floating dock button clicks
   dockBtns.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const page = btn.getAttribute('data-page');
-      if (page) switchPage(page, true);
+      if (page) scrollToSection(page);
     });
   });
 
-  // Bind clicks on top nav links
+  // Top nav link clicks
   navLinks.forEach((link) => {
     link.addEventListener('click', (e) => {
       const page = link.getAttribute('data-page') || link.getAttribute('href')?.replace('#', '');
-      if (page && pages.includes(page)) {
+      if (page) {
         e.preventDefault();
-        switchPage(page, true);
+        scrollToSection(page);
         const navMenu = document.getElementById('nav-menu');
         if (navMenu) navMenu.classList.remove('open');
       }
     });
   });
 
-  // Bind clicks on all internal links (logo, rotating badge, buttons)
+  // Stamp badge, logo, and other internal anchors
   document.querySelectorAll('a[href^="#"], [data-page]').forEach((el) => {
     el.addEventListener('click', (e) => {
       const page = el.getAttribute('data-page') || el.getAttribute('href')?.replace('#', '');
-      if (page && pages.includes(page)) {
+      if (page && document.getElementById(page)) {
         e.preventDefault();
-        switchPage(page, true);
+        scrollToSection(page);
       }
     });
   });
 
-  // Keyboard Navigation: Arrow Keys and Number Keys 1-7
-  window.addEventListener('keydown', (e) => {
-    // Avoid interfering if focus is in an input or textarea
-    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  // IntersectionObserver to sync nav & dock seamlessly as user scrolls down
+  const observerOptions = {
+    root: null,
+    rootMargin: '-20% 0px -60% 0px',
+    threshold: 0
+  };
 
-    const currentIndex = pages.indexOf(currentPageId);
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        if (id) updateActive(id);
+      }
+    });
+  }, observerOptions);
 
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      const nextIndex = (currentIndex + 1) % pages.length;
-      switchPage(pages[nextIndex], true);
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      const prevIndex = (currentIndex - 1 + pages.length) % pages.length;
-      switchPage(pages[prevIndex], true);
-    } else if (e.key >= '1' && e.key <= '7') {
-      const numIndex = parseInt(e.key, 10) - 1;
-      if (pages[numIndex]) switchPage(pages[numIndex], true);
-    }
-  });
+  sections.forEach((sec) => observer.observe(sec));
 
-  // Listen to popstate for browser back/forward buttons
-  window.addEventListener('popstate', () => {
-    const currentHash = window.location.hash.replace('#', '') || 'home';
-    switchPage(currentHash, true);
-  });
+  // Handle URL hash on initial load
+  const hash = window.location.hash.replace('#', '');
+  if (hash && document.getElementById(hash)) {
+    setTimeout(() => {
+      scrollToSection(hash);
+    }, 200);
+  }
 }
 
 /* ========================================================
@@ -383,8 +322,8 @@ function init3DCardTilt() {
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
 
-      const rotateX = -((y - centerY) / centerY) * 10;
-      const rotateY = ((x - centerX) / centerX) * 10;
+      const rotateX = -((y - centerY) / centerY) * 8;
+      const rotateY = ((x - centerX) / centerX) * 8;
 
       card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
 
