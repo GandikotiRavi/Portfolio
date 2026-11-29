@@ -925,30 +925,49 @@ body {
 .quick-info-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-top: auto;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-glass);
+  gap: 12px;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
 .info-item {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  padding: 12px 14px;
+  border-radius: 10px;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.info-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(239, 68, 68, 0.3);
 }
 
 .info-label {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   color: var(--text-dim);
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .info-value {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: var(--text-main);
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.about-actions-row {
+  margin-top: auto;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 16px;
 }
 
 /* Key Metrics Highlights Row */
@@ -1855,6 +1874,10 @@ body {
   }
 
   .certifications-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-info-grid {
     grid-template-columns: 1fr;
   }
 }
